@@ -5,7 +5,7 @@
         <div class="col-8 offset-2">
         
         <h3>Create a new listing</h3> 
-    <form method="post" action="/listings" novalidate class="needs-validation">
+    <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
         <div class="mb-3">
            <label for="title" class="form-label">Title</label>
            <input name="listing[title]" placeholder="add a catchy tittle" type="text" class="form-control" required>
@@ -16,9 +16,10 @@
           <textarea name="listing[description]" class="form-control" required></textarea>
            <div class="invalid-feedback">Please enter short description</div>
         </div>
+    
        <div class="mb-3">
-          <label for="image" class="form-label">Image Link</label>
-          <input name="listing[image][url]" placeholder="enter image url/link" type="text" class="form-control" required>
+          <label for="image" class="form-label">Upload Listing Image</label>
+          <input name="listing[image][url]"  type="file" class="form-control" >
            <div class="invalid-feedback">please enter a valid link</div>
 
        </div>
