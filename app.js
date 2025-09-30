@@ -23,7 +23,7 @@ const userRouter = require("./routes/user.js");
 
 
 
-const dbUrl = process.env.ATLASTDB_URL;
+const dbUrl = process.env.ATLASDB_URL;
 
 main().then(() =>{
  console.log("connection to DB")
@@ -49,7 +49,7 @@ const store = MongoStore.create({
   touchAfter:24 * 3600,
 });
 
-store.on("error", () =>{
+store.on("error", (err) =>{
   console.log("ERROR in MONGO SESSION STORE",err);
 })
 
@@ -58,10 +58,10 @@ const sessionOptions = {
   secret:process.env.SECRET,
   resave:false,
   saveUninitialized:true,
-  cokie:{
+  cookie:{
     expires:Date.now() + 7 * 24 * 60 * 60 *1000,
     maxAge:7 * 24 * 60 * 60 *1000,  
-    httpOnl:true,
+    httpOnly:true,
   }
 };
 
